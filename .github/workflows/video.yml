@@ -1,0 +1,34 @@
+# nimi-video v4. Made by Nimi. It makes one video, and only when Nimi starts it. There is no schedule.
+name: video
+run-name: video ${{ inputs.job }}
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: The number of the video, made by Nimi
+        required: true
+      machine:
+        description: Which computer
+        required: false
+        default: ubuntu-latest
+permissions:
+  contents: write
+  statuses: write
+jobs:
+  video:
+    runs-on: ${{ inputs.machine }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the video
+        env:
+          NIMI_JOB: ${{ inputs.job }}
+          GH_TOKEN: ${{ github.token }}
+        run: node nimi.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ inputs.job }}
+          path: out/video.enc
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
