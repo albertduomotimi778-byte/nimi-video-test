@@ -1,4 +1,4 @@
-# nimi-video v4. Made by Nimi. It makes one video, and only when Nimi starts it. There is no schedule.
+# nimi-video v5. Made by Nimi. It makes one video, and only when Nimi starts it. There is no schedule.
 name: video
 run-name: video ${{ inputs.job }}
 on:
@@ -29,6 +29,6 @@ jobs:
         with:
           name: video-${{ inputs.job }}
           path: out/video.enc
-          retention-days: 1
+          retention-days: 5
           compression-level: 0
           if-no-files-found: error
